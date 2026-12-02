@@ -1,0 +1,126 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>DACHA ESTATE 24/7 MANAGER DB</title>
+<style>
+:root{--bg:#0b0c0f;--c:#15171c;--c2:#1d2027;--b:#2a2e37;--t:#eceef2;--m:#8b92a1;--g:#2ecc71;--bl:#3b82f6;--o:#f59e0b;--r:#ef4444;--x:#6b7280;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,12,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--b);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1{font-size:17px;margin:0}h1 b{color:var(--g)}h2{font-size:16px;margin:0 0 10px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav button{white-space:nowrap}
+main{max-width:1100px;margin:auto;padding:4px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:repeat(2,1fr)!important}}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:10px}
+.k{font-size:12px;color:var(--m)}.v{font-size:22px;font-weight:700;margin-top:4px}
+.cards{display:grid;gap:10px;grid-template-columns:1fr}
+button,input,select{font:inherit;color:var(--t)}
+button{background:var(--c2);border:1px solid var(--b);border-radius:10px;padding:8px 12px;cursor:pointer}
+button.on,button.p{background:var(--g);color:#06210f;border-color:var(--g);font-weight:600}
+button.bl{background:var(--bl);border-color:var(--bl)}button.d{border-color:var(--r);color:var(--r)}
+input,select{width:100%;background:var(--bg);border:1px solid var(--b);border-radius:10px;padding:9px;margin:3px 0 10px}
+label{font-size:12px;color:var(--m)}input[type=date]{min-width:0;-webkit-appearance:none;appearance:none;text-align:left;height:42px}.mo form{overflow-x:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--b)}.row:last-child{border:0}
+.dot{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.green{background:#12331f;color:var(--g)}.yellow{background:#3a2d0a;color:var(--o)}.red{background:#3b1414;color:var(--r)}.gray{background:#272a31;color:#aab}.blue{background:#13284a;color:#7fb0ff}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.wk div{text-align:center;font-size:11px;color:var(--m)}
+.wk button{padding:4px 0;font-size:11px;width:100%;margin-top:3px;display:block}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px}.bars div{flex:1;text-align:center;font-size:10px;color:var(--m)}.bars i{display:block;background:linear-gradient(var(--bl),var(--g));border-radius:6px 6px 0 0;min-height:2px}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.mo>form,.mo>div{background:var(--c);border:1px solid var(--b);border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:90vh;overflow:auto;padding:18px}
+@media(min-width:760px){.mo{align-items:center}.mo>form,.mo>div{border-radius:18px}}
+.ck{display:inline-flex;gap:3px;align-items:center;margin-right:8px;font-size:13px}.ck input{width:auto;margin:0}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--g));display:grid;place-items:center;font-weight:700;color:#04121f}
+.two{grid-template-columns:repeat(2,1fr)!important}@media(min-width:760px){.two{grid-template-columns:repeat(3,1fr)!important}}
+.ec{margin:0;padding:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;word-break:break-word}.ec .row{flex-direction:column;align-items:flex-start;padding:0;border:0!important;gap:6px}.ec button{width:100%;padding:7px 6px;font-size:13px}.ec .mut{font-size:12px}.ec .av{width:36px;height:36px}
+a{color:#7fb0ff}a.dot{text-decoration:none;display:inline-block}.mut{color:var(--m);font-size:13px}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0c0f"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script></head><body>
+<header><h1>DACHA <b>ESTATE 24/7</b> MANAGER DB</h1><div><button id="out" style="padding:3px 9px;font-size:12px">Chiqish</button> <span id="who" class="dot gray"></span> <span id="bell" class="dot yellow"></span></div></header>
+<nav id="nav"></nav><main id="app"><p class="mut">Yuklanmoqda…</p></main><div id="mo"></div>
+<script>
+const $=s=>document.querySelector(s),T0=()=>iso(new Date());
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const D=s=>new Date(s+"T00:00:00"),add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},diff=(a,b)=>Math.round((D(a)-D(b))/864e5);
+const fmt=n=>(n||0).toLocaleString("en-US").replace(/,/g,".")+" so’m";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WD=["Yak","Dush","Sesh","Chor","Pay","Jum","Shan"];
+let db,user,admin=false,myId=null,tab="home",E=[],T={},P=[],L={},ready=false,sel=null,AD=[],MON=T0().slice(0,7);
+const emp=id=>E.find(e=>e.id===id);
+let myEmail="";const mine=()=>E.find(e=>(e.email||"").toLowerCase()===myEmail);
+const V=()=>admin?E:(mine()?[mine()]:[]);
+const sched=(e,d)=>{const w=D(d).getDay(),r=[];if(e.start&&d<e.start)return r;if((e.pd||[1,2,4,5]).includes(w))r.push("post");if((e.vd||[3,6]).includes(w))r.push("video");return r};
+const tkey=(e,d,y)=>e.id+"_"+d+"_"+y;
+function tst(e,d,y){const t=T[tkey(e,d,y)],n=T0();if(t&&t.s==="ok")return"ok";if(t&&t.s==="done")return"wait";if(d<n)return"late";if(t&&t.s==="no")return"rej";return d===n?"due":"plan"}
+const SL={ok:["Bajarildi","green"],wait:["Tekshiruvda","blue"],late:["Kechiktirildi","red"],rej:["Rad etildi","red"],due:["Bugun","yellow"],plan:["Rejada","gray"]};
+function pst(e){if(!e.lastPay)return["gray","Kiritilmagan",null,0];const n=add(e.lastPay,15),k=diff(n,T0());return k<0?["red","Muddati o’tgan",n,(e.amount||0)*(Math.floor(-k/15)+1)]:k<=3?["yellow","Muddat yaqin",n,0]:["green","To’langan",n,0]}
+const bad=s=>["late","rej","due"].includes(s);
+function notes(){const n=[],t=T0();V().forEach(e=>{sched(e,t).forEach(y=>{const s=tst(e,t,y);if(s==="due")n.push([e.name+": bugun "+(y==="post"?"post qo’yish":"video joylash")+" kerak!","yellow"]);if(s==="rej")n.push([e.name+": vazifa rad etildi, qayta yuboring","red"])});for(let i=1;i<=7;i++){const d=add(t,-i);sched(e,d).forEach(y=>{if(tst(e,d,y)==="late")n.push([e.name+": "+d+" kuni "+y+" kechiktirildi! Vazifa bajarilmadi!","red"])})}
+const p=pst(e);if(p[2]){const k=diff(p[2],t);if(k===3)n.push([e.name+": to’lovga 3 kun qoldi","yellow"]);if(k===1)n.push([e.name+": ertaga to’lov kuni — SMS yuboring","yellow"]);if(k===0)n.push([e.name+": bugun to’lov kuni","yellow"]);if(k<0)n.push([e.name+": to’lov muddati "+(-k)+" kun o’tgan","red"])}else if(admin)n.push([e.name+": to’lov hali kiritilmagan","gray"])});return n}
+function modal(html,fn){const m=$("#mo");m.innerHTML='<div class="mo"><form>'+html+'<div class="row"><button type="button" onclick="closeM()">Yopish</button>'+(fn?'<button class="p">Saqlash</button>':"")+"</div></form></div>";const f=m.querySelector("form");f.onsubmit=async ev=>{ev.preventDefault();if(fn){try{await fn(new FormData(f))}catch(x){alert("Xatolik: "+(x.message||x))}}closeM()}}
+const closeM=()=>{$("#mo").innerHTML=""};const fn=el=>{el.value=el.value.replace(/\D/g,"").replace(/\B(?=(\d{3})+(?!\d))/g,".")};const num=s=>+String(s||"").replace(/\D/g,"");
+const fld=(k,l,v,t="text")=>`<label>${l}</label>${t==="number"?`<input name="${k}" inputmode="numeric" autocomplete="off" placeholder="1.000.000" value="${v?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,"."):""}" oninput="fn(this)">`:`<input name="${k}" type="${t}" value="${esc(v)}">`}`;
+function empForm(e){e=e||{};modal(`<h2>${e.id?"Xodimni tahrirlash":"Yangi xodim"}</h2>`+fld("name","Ismi va familiyasi",e.name)+fld("phone","Telefon raqami",e.phone,"tel")+fld("ig","Instagram username",e.ig)+fld("channel","Biriktirilgan dacha yoki kanal",e.channel)+fld("start","Ish boshlagan sana",e.start,"date")+fld("amount","To’lov summasi (15 kunga)",e.amount,"number")+fld("email","Xodim emaili (kirish uchun)",e.email,"email")+fld("lastPay","Oxirgi to’lov sanasi",e.lastPay,"date"),async f=>{const d={name:f.get("name"),phone:f.get("phone"),ig:f.get("ig"),channel:f.get("channel"),start:f.get("start"),amount:num(f.get("amount")),lastPay:f.get("lastPay"),email:(f.get("email")||"").trim().toLowerCase()};if(e.id)await db.collection("employees").doc(e.id).update(d);else await db.collection("employees").add({...d,pd:[1,2,4,5],vd:[3,6]})})}
+function schedForm(e){const box=(n,a)=>WD.map((w,i)=>`<label class="ck"><input type="checkbox" name="${n}" value="${i}" ${a.includes(i)?"checked":""}>${w}</label>`).join("");modal(`<h2>${esc(e.name)} — haftalik jadval</h2><label>Post kunlari (haftasiga 4 ta)</label><div>${box("pd",e.pd||[1,2,4,5])}</div><br><label>Video kunlari (haftasiga 2 ta)</label><div>${box("vd",e.vd||[3,6])}</div>`,f=>db.collection("employees").doc(e.id).update({pd:f.getAll("pd").map(Number),vd:f.getAll("vd").map(Number)}))}
+function taskM(e,d,y){const t=T[tkey(e,d,y)]||{},s=tst(e,d,y),can=admin||(mine()&&mine().id===e.id),ref=db.collection("tasks").doc(tkey(e,d,y));let h=`<h2>${esc(e.name)} — ${y==="post"?"Post":"Video"}, ${d}</h2><p><span class="dot ${SL[s][1]}">${SL[s][0]}</span></p>`;if(t.link&&/^https:\/\//.test(t.link))h+=`<p><a href="${esc(t.link)}" target="_blank" rel="noopener">Instagram havola</a></p>`;
+if(admin&&s==="wait"){modal(h+'<div class="row"><button type="button" class="p" id="ap">Tasdiqlash</button><button type="button" class="d" id="rj">Rad etish</button></div>');$("#ap").onclick=async()=>{await ref.update({s:"ok"});closeM()};$("#rj").onclick=async()=>{await ref.update({s:"no"});closeM()};return}
+if(can&&s!=="ok"&&s!=="plan"||admin&&s!=="ok")modal(h+fld("link","Instagram post/video havolasi (https://…)",t.link,"url"),async f=>{const l=f.get("link");if(!/^https:\/\//.test(l))throw new Error("https:// bilan boshlanadigan havola kiriting");await ref.set({emp:e.id,date:d,type:y,s:"done",link:l,at:Date.now()})});else modal(h)}
+function payM(e){modal(`<h2>To’lov qabul qilindi — ${esc(e.name)}</h2>`+fld("date","To’lov sanasi",T0(),"date")+fld("amount","Summa",e.amount,"number")+`<label>To’lov usuli</label><select name="m"><option>Naqd</option><option>Karta</option><option>Click</option><option>Payme</option></select>`,async f=>{const d=f.get("date");await db.collection("payments").add({emp:e.id,date:d,amount:num(f.get("amount")),method:f.get("m"),at:Date.now()});if(!e.lastPay||d>e.lastPay)await db.collection("employees").doc(e.id).update({lastPay:d})})}
+function histM(e){const h=P.filter(p=>p.emp===e.id).sort((a,b)=>b.date.localeCompare(a.date));modal(`<h2>${esc(e.name)} — to’lov tarixi</h2>`+(h.map(p=>`<div class="row"><span>${p.date} · ${esc(p.method)}</span><b>${fmt(p.amount)}</b></div>`).join("")||'<p class="mut">Hali to’lov yo’q</p>'))}
+function adForm(){modal(`<h2>Reklama puli</h2>`+fld("date","Sana",T0(),"date")+fld("amount","Summa","","number")+fld("note","Izoh (kanal / platforma)",""),f=>db.collection("ads").add({date:f.get("date"),amount:num(f.get("amount")),note:f.get("note")}))}
+function sum(a,b){return P.filter(p=>p.date>=a&&p.date<=b).reduce((s,p)=>s+p.amount,0)}
+const ph=e=>String(e.phone||"").replace(/[^\d+]/g,"");
+function smsInfo(e){const p=pst(e);if(!p[2]||!ph(e))return null;const k=diff(p[2],T0());if(k<0)return[`Assalomu alaykum, ${e.name}! To’lov muddati ${-k} kun o’tgan. Qarzdorlik: ${fmt(p[3])}. Iltimos, to’lovni amalga oshiring.`,"red"];if(k===1)return[`Assalomu alaykum, ${e.name}! Ertaga (${p[2]}) to’lov kuni. Summa: ${fmt(e.amount)}.`,"yellow"];return null}
+const smsBtn=e=>{const s=smsInfo(e);return s?`<a class="dot ${s[1]}" href="sms:${ph(e)}?&body=${encodeURIComponent(s[0])}">📩 SMS yuborish</a>`:""};
+function render(){if(!db)return;$("#who").textContent=admin?"Admin":"Xodim";const n=notes();$("#bell").textContent="🔔 "+n.length;
+const tabs=[["home","Bosh sahifa"],["emp","Xodimlar"],["sch","Jadval"],["pay","To’lovlar"]].concat(admin?[["ads","Reklama"],["rep","Hisobot"]]:[]);
+$("#nav").innerHTML=tabs.map(t=>`<button class="${tab===t[0]?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("");
+const A=$("#app");if(!ready){A.innerHTML='<p class="mut">Yuklanmoqda…</p>';return}
+if(!admin&&!mine()){A.innerHTML='<div class="card"><h2>Profil topilmadi</h2><p class="mut">Admin sizning emailingizni xodim profiliga biriktirishi kerak.</p></div>';return}
+const t=T0(),vs=V();let h="";
+if(tab==="home"){let post=0,vid=0,miss=0,due=0,unp=0,paid=0,exp=0;
+const tl=vs.map(e=>{const ts=sched(e,t);ts.forEach(y=>{const s=tst(e,t,y);if(y==="post")post++;else vid++;if(bad(s))miss++});for(let i=1;i<=7;i++)sched(e,add(t,-i)).forEach(y=>{if(tst(e,add(t,-i),y)==="late")miss++});const p=pst(e);if(p[0]==="yellow")due++;if(p[0]==="red"||p[0]==="gray")unp++;if(p[0]!=="green")exp+=e.amount||0;return[e,ts]});
+paid=admin?sum("0000-01-01","9999-12-31"):0;
+const c=(k,v,col)=>`<div class="card"><div class="k">${k}</div><div class="v" style="color:var(${col||"--t"})">${v}</div></div>`;
+h=`<div class="grid">${c("Jami xodimlar",E.length+" ta")}${c("Bugun post qo’yishi kerak",post,"--bl")}${c("Bugun video joylashi kerak",vid,"--bl")}${c("Bajarilmagan vazifalar",miss,"--r")}${c("To’lov muddati kelganlar",due,"--o")}${c("To’lov qilmaganlar",unp,"--r")}${admin?c("Umumiy tushum",fmt(paid),"--g")+c("Kutilayotgan to’lovlar",fmt(exp),"--o"):""}</div>
+<div class="cards"><div class="card"><h2>BUGUNGI VAZIFALAR</h2>${tl.map(([e,ts])=>`<div class="row"><b>${esc(e.name)}</b><span>${ts.length?ts.map(y=>`<button data-task="${e.id}|${t}|${y}" class="dot ${SL[tst(e,t,y)][1]}">${y==="post"?"1 ta post":"1 ta video"}</button>`).join(" "):'<span class="mut">bugun vazifasi yo’q</span>'}</span></div>`).join("")||'<p class="mut">Xodim yo’q</p>'}</div>
+<div class="card"><h2>Bildirishnomalar</h2>${admin?'<p><button data-tg="1">✈️ Telegramga yuborish</button></p>':""}${n.map(x=>`<div class="row"><span class="dot ${x[1]}">${esc(x[0])}</span></div>`).join("")||'<p class="mut">Hammasi joyida ✅</p>'}</div></div>`;
+if(admin){const days=[...Array(7)].map((_,i)=>add(t,i-6)),vals=days.map(d=>sum(d,d)),mx=Math.max(...vals,1);h+=`<div class="card"><h2>So’nggi 7 kun tushumi</h2><div class="bars">${days.map((d,i)=>`<div><i style="height:${vals[i]/mx*85}px"></i>${d.slice(8)}</div>`).join("")}</div></div>`}}
+else if(tab==="emp"){h=(admin?'<p><button class="p" data-a="new">+ Xodim qo’shish</button> '+(E.length?"":'<button data-a="seed">7 ta bo’sh profil yaratish</button>')+"</p>":"")+'<div class="cards two">'+vs.map(e=>{const p=pst(e);return`<div class="card ec"><div class="row" style="border:0"><div style="display:flex;gap:10px;align-items:center"><div class="av">${esc((e.name||"?")[0])}</div><div><b>${esc(e.name)}</b><div class="mut">${ph(e)?`<a href="tel:${ph(e)}">📞 ${esc(e.phone)}</a>`:"Raqam yo’q"}<br>@${esc(e.ig||"")}</div></div></div><span class="dot ${p[0]}">${p[1]}</span></div><div class="mut">Kanal: ${esc(e.channel||"—")} · Boshlagan: ${esc(e.start||"—")}</div><div class="mut">Summa: ${fmt(e.amount)} · Oxirgi: ${e.lastPay||"—"} · Keyingi: ${p[2]||"—"}</div>${admin?`<div class="row" style="border:0"><button data-ed="${e.id}">Tahrirlash</button><button data-sc="${e.id}">Jadval</button><button class="d" data-del="${e.id}">O’chirish</button></div>`:""}</div>`}).join("")+"</div>"}
+else if(tab==="sch"){const mo=add(t,-((D(t).getDay()+6)%7));h=vs.map(e=>`<div class="card"><div class="row" style="border:0"><b>${esc(e.name)}</b>${admin?`<button data-sc="${e.id}">O’zgartirish</button>`:""}</div><div class="wk">${[...Array(7)].map((_,i)=>{const d=add(mo,i);return`<div>${WD[(i+1)%7]}<br>${d.slice(8)}${sched(e,d).map(y=>`<button data-task="${e.id}|${d}|${y}" class="dot ${SL[tst(e,d,y)][1]}">${y==="post"?"Post":"Video"}</button>`).join("")}</div>`}).join("")}</div></div>`).join("")+'<p class="mut">Yashil — bajarilgan · Ko’k — tekshiruvda · Qizil — kechikkan/rad · Sariq — bugun</p>'}
+else if(tab==="pay"){h=(admin?`<div class="grid"><div class="card"><div class="k">Kelib tushgan</div><div class="v" style="color:var(--g)">${fmt(sum("0000-01-01","9999-12-31"))}</div></div><div class="card"><div class="k">Qarzdorlik</div><div class="v" style="color:var(--r)">${fmt(E.reduce((s,e)=>s+pst(e)[3],0))}</div></div></div>`:"")+vs.map(e=>{const p=pst(e),pd=P.filter(x=>x.emp===e.id).reduce((s,x)=>s+x.amount,0);return`<div class="card"><div class="row" style="border:0"><b>${esc(e.name)}</b><span class="dot ${p[0]}">${p[1]}</span></div><div class="mut">Summa: ${fmt(e.amount)} · Oxirgi: ${e.lastPay||"—"} · Keyingi: ${p[2]||"—"}${p[2]?" ("+diff(p[2],t)+" kun)":""}</div>${admin?`<div class="mut">To’langan jami: ${fmt(pd)} · Qolgan qarz: ${fmt(p[3])}</div><div class="row" style="border:0"><button class="p" data-pay="${e.id}">To’lov qabul qilindi</button><button data-hist="${e.id}">Tarix</button>${smsBtn(e)}</div>`:""}</div>`}).join("")}
+else if(tab==="ads"&&admin){const ma=AD.filter(x=>(x.date||"").startsWith(MON)),tot=ma.reduce((s,x)=>s+x.amount,0);h=`<div class="card"><label>Oy tanlang</label><input type="month" value="${MON}" onchange="MON=this.value||MON;render()"><div class="k">Reklama puli (oylik)</div><div class="v" style="color:var(--o)">${fmt(tot)}</div></div><p><button class="p" data-a="ad">+ Reklama puli qo’shish</button></p><div class="card">${[...ma].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="row"><span>${x.date} · ${esc(x.note||"")}</span><span><b>${fmt(x.amount)}</b> <button class="d" data-delad="${x.id}">✕</button></span></div>`).join("")||'<p class="mut">Bu oyda reklama xarajati yo’q</p>'}</div>`}
+else if(tab==="rep"&&admin){const wk=add(t,-6),ms=t.slice(0,8)+"01",r=(l,a)=>`<div class="card"><div class="k">${l}</div><div class="v" style="color:var(--g)">${fmt(sum(a,t))}</div></div>`;h=`<div class="card"><label>Oy tanlang (oylik hisob)</label><input type="month" value="${MON}" onchange="MON=this.value||MON;render()"></div><div class="grid">${r("Bugun",t)}${r("Haftalik (7 kun)",wk)}<div class="card"><div class="k">Oylik tushum (${MON})</div><div class="v" style="color:var(--g)">${fmt(sum(MON+"-01",MON+"-31"))}</div></div><div class="card"><div class="k">Reklama puli (${MON})</div><div class="v" style="color:var(--o)">${fmt(AD.filter(x=>(x.date||"").startsWith(MON)).reduce((s,x)=>s+x.amount,0))}</div></div><div class="card"><div class="k">Sof foyda (${MON})</div><div class="v">${fmt(sum(MON+"-01",MON+"-31")-AD.filter(x=>(x.date||"").startsWith(MON)).reduce((s,x)=>s+x.amount,0))}</div></div><div class="card"><div class="k">Kutilayotgan</div><div class="v" style="color:var(--o)">${fmt(E.filter(e=>pst(e)[0]!=="green").reduce((s,e)=>s+(e.amount||0),0))}</div></div></div><div class="card"><h2>Kim to’lagan / to’lamagan</h2>${E.map(e=>{const p=pst(e);return`<div class="row"><span>${esc(e.name)}</span><span class="dot ${p[0]}">${p[1]}</span></div>`}).join("")}</div><div class="card"><h2>So’nggi to’lovlar</h2>${[...P].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(p=>`<div class="row"><span>${p.date} · ${esc((emp(p.emp)||{}).name||"?")} · ${esc(p.method)}</span><b>${fmt(p.amount)}</b></div>`).join("")||'<p class="mut">Yo’q</p>'}</div>`}
+A.innerHTML=h}
+document.addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b||!db)return;const d=b.dataset;try{
+if(d.t){tab=d.t;render()}else if(d.claim)await db.collection("links").doc(myId).set({emp:d.claim});
+else if(d.a==="new")empForm();else if(d.a==="seed"){for(let i=1;i<=7;i++)await db.collection("employees").add({name:"Xodim "+i,pd:[1,2,4,5],vd:[3,6],amount:0})}
+else if(d.ed)empForm(emp(d.ed));else if(d.sc)schedForm(emp(d.sc));
+else if(d.del){if(confirm("Xodim o’chirilsinmi?"))await db.collection("employees").doc(d.del).delete()}
+else if(d.tg){const x=notes();window.open("https://t.me/share/url?url=%20&text="+encodeURIComponent("📋 DACHA ESTATE MANAGER · "+T0()+"\n"+(x.map(y=>"• "+y[0]).join("\n")||"Hammasi joyida ✅")),"_blank")}else if(d.a==="ad")adForm();else if(d.delad){if(confirm("O’chirilsinmi?"))await db.collection("ads").doc(d.delad).delete()}else if(d.pay)payM(emp(d.pay));else if(d.hist)histM(emp(d.hist));
+else if(d.task){const[i,dt,y]=d.task.split("|");taskM(emp(i),dt,y)}}catch(x){alert("Xatolik: "+(x.message||x))}});
+const SB_URL="https://gznhkhfdvjhxvatzqmtz.supabase.co",SB_KEY="sb_publishable_YZUUfUonAhnYzKMPdUSQHQ_M31Ay5I0";
+let sb,LS=[];
+const refreshAll=()=>LS.forEach(l=>l.load());
+const up=(c,id,d)=>sb.from("docs").upsert({coll:c,id,data:d},{onConflict:"coll,id"});
+function shim(){db={collection:n=>({
+onSnapshot(cb,er){const l={async load(){const{data,error}=await sb.from("docs").select("id,data").eq("coll",n);if(error){er&&er(error);return}cb({docs:data.map(r=>({id:r.id,data:()=>r.data}))})}};LS.push(l);l.load()},
+doc:id=>({
+async set(d){const{error}=await up(n,id,d);if(error)throw error;refreshAll()},
+async update(d){const{data:r,error:e0}=await sb.from("docs").select("data").eq("coll",n).eq("id",id).maybeSingle();if(e0)throw e0;const{error}=await up(n,id,{...(r?r.data:{}),...d});if(error)throw error;refreshAll()},
+async delete(){const{error}=await sb.from("docs").delete().eq("coll",n).eq("id",id);if(error)throw error;refreshAll()}}),
+async add(d){const{error}=await up(n,crypto.randomUUID(),d);if(error)throw error;refreshAll()}})}}
+function login(){$("#app").innerHTML='<div class="card" style="max-width:380px;margin:30px auto"><h2>Kirish</h2><form id="lf"><label>Email</label><input name="e" type="email" required><label>Parol</label><input name="p" type="password" required><button class="p" style="width:100%">Kirish</button><p id="le" class="mut"></p></form></div>';$("#lf").onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target);const{error}=await sb.auth.signInWithPassword({email:f.get("e"),password:f.get("p")});if(error)$("#le").textContent="Email yoki parol xato";else location.reload()}}
+(async()=>{if(SB_URL.startsWith("PASTE")||SB_KEY.startsWith("PASTE")){$("#app").innerHTML='<div class="card"><h2>Sozlash kerak</h2><p class="mut">SB_KEY ni to’ldiring.</p></div>';return}
+sb=supabase.createClient(SB_URL,SB_KEY);
+const{data:{session}}=await sb.auth.getSession();if(!session){login();return}
+myEmail=(session.user.email||"").toLowerCase();
+const{data:a}=await sb.rpc("is_admin");admin=!!a;
+$("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+shim();
+const sub=(n,f)=>db.collection(n).onSnapshot(s=>{f(s.docs.map(d=>({id:d.id,...d.data()})));render()},e=>console.error(n,e));
+sub("employees",a=>{E=a.sort((x,y)=>(x.name||"").localeCompare(y.name||""));ready=true});
+sub("tasks",a=>{T={};a.forEach(x=>T[x.id]=x)});
+if(admin){sub("payments",a=>{P=a});sub("ads",a=>{AD=a})}
+setTimeout(()=>{ready=true;render()},8000);setInterval(refreshAll,30000);setInterval(render,60000);render()})();
+</script></body></html>
