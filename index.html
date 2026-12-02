@@ -35,7 +35,7 @@ label{font-size:12px;color:var(--m)}input[type=date],input[type=time]{min-width:
 .two{grid-template-columns:repeat(2,1fr)!important}@media(min-width:760px){.two{grid-template-columns:repeat(3,1fr)!important}}
 .ec{margin:0;padding:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;word-break:break-word}.ec .row{flex-direction:column;align-items:flex-start;padding:0;border:0!important;gap:6px}.ec button{width:100%;padding:7px 6px;font-size:13px}.ec .mut{font-size:12px}.ec .av{width:36px;height:36px}
 a{color:#7fb0ff}a.dot{text-decoration:none;display:inline-block}.mut{color:var(--m);font-size:13px}
-@keyframes sl{from{opacity:0;transform:translateX(var(--sx,36px))}to{opacity:1;transform:none}}#app.sl{animation:sl .26s ease-out}html{touch-action:manipulation}input,select,textarea{font-size:16px}main{min-height:75vh;touch-action:pan-y;will-change:transform}html,body{overflow-x:hidden}
+@keyframes sl{from{opacity:0;transform:translateX(var(--sx,36px))}to{opacity:1;transform:none}}#app.sl{animation:sl .26s ease-out}html{touch-action:manipulation}input,select,textarea{font-size:16px}main{min-height:75vh;touch-action:pan-y}html,body{overflow-x:hidden}
 header{flex-wrap:wrap}
 .mq{flex:0 0 calc(100% + 32px);margin:10px -16px -12px;overflow:hidden;white-space:nowrap;background:#3a2d0a;color:var(--o);font-size:13px;font-weight:600;padding:6px 0;border-top:1px solid var(--b)}
 .mqi{display:inline-block;animation:mq 16s linear infinite}
@@ -122,18 +122,10 @@ else if(d.ed)empForm(emp(d.ed));else if(d.sc)schedForm(emp(d.sc));
 else if(d.del){if(confirm("Xodim o’chirilsinmi?"))await db.collection("employees").doc(d.del).delete()}
 else if(d.tg){const x=notes();window.open("https://t.me/share/url?url=%20&text="+encodeURIComponent("📋 DACHA ESTATE MANAGER · "+T0()+"\n"+(x.map(y=>"• "+y[0]).join("\n")||"Hammasi joyida ✅")),"_blank")}else if(d.a==="ad")adForm();else if(d.a==="paycfg")payCfg();else if(d.a==="shoot")shootForm();else if(d.delsh){if(confirm("O’chirilsinmi?"))await db.collection("shoots").doc(d.delsh).delete()}else if(d.prom)promM(emp(d.prom));else if(d.delad){if(confirm("O’chirilsinmi?"))await db.collection("ads").doc(d.delad).delete()}else if(d.pay)payM(emp(d.pay));else if(d.hist)histM(emp(d.hist));
 else if(d.task){const[i,dt,y]=d.task.split("|");taskM(emp(i),dt,y)}}catch(x){alert("Xatolik: "+(x.message||x))}});
-(()=>{let x0=0,y0=0,t0=0,on=false,lock=0,W=1,ap=null;
+(()=>{let x0=0,y0=0,t0=0,on=false;
 const skip=e=>e.target.closest&&e.target.closest("input,select,textarea,#nav,.mo");
-const ids=()=>[...document.querySelectorAll("#nav button")].map(b=>b.dataset.t);
-const nb=()=>{const n=document.querySelector("#nav button.on");if(n)n.scrollIntoView({inline:"center",block:"nearest"})};
-const tr=(v,ms)=>{ap.style.transition=ms?"transform "+ms+"ms cubic-bezier(.22,.8,.3,1)":"none";ap.style.transform=v?"translateX("+v+"px)":""};
-document.addEventListener("touchstart",e=>{if(skip(e)||e.touches.length>1||$("#mo").innerHTML){on=false;return}on=true;lock=0;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();W=window.innerWidth||360;ap=document.querySelector("#app")},{passive:true});
-document.addEventListener("touchmove",e=>{if(!on)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(!lock){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2)lock=1;else if(Math.abs(dy)>10)lock=2}
-if(lock!==1)return;e.preventDefault();const a=ids(),i=a.indexOf(tab),can=dx<0?i<a.length-1:i>0;tr(can?dx:dx*0.25,0)},{passive:false});
-document.addEventListener("touchend",e=>{if(!on||lock!==1){on=false;return}on=false;const dx=e.changedTouches[0].clientX-x0,v=Math.abs(dx)/(Date.now()-t0+1),a=ids(),j=a.indexOf(tab)+(dx<0?1:-1),go=Math.abs(dx)>=W*0.22||(v>=0.45&&Math.abs(dx)>=40);
-if(j<0||j>=a.length||!go){tr(0,220);setTimeout(()=>{if(ap)ap.style.transition=""},240);return}
-const sg=dx<0?-1:1;tr(sg*W,170);setTimeout(()=>{tab=a[j];render();window.scrollTo(0,0);tr(-sg*W,0);void ap.offsetWidth;tr(0,230);nb();setTimeout(()=>{ap.style.transition="";ap.style.transform=""},260)},175)},{passive:true});
-document.addEventListener("touchcancel",()=>{if(on&&ap)tr(0,200);on=false},{passive:true});
+document.addEventListener("touchstart",e=>{if(skip(e)||e.touches.length>1||$("#mo").innerHTML){on=false;return}on=true;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+document.addEventListener("touchend",e=>{if(!on)return;on=false;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.3||Date.now()-t0>1000)return;const a=[...document.querySelectorAll("#nav button")].map(b=>b.dataset.t),j=a.indexOf(tab)+(dx<0?1:-1);if(j<0||j>=a.length)return;tab=a[j];render();window.scrollTo(0,0);const n=document.querySelector("#nav button.on");if(n)n.scrollIntoView({inline:"center",block:"nearest"})},{passive:true});
 })();
 const SB_URL="https://gznhkhfdvjhxvatzqmtz.supabase.co",SB_KEY="sb_publishable_YZUUfUonAhnYzKMPdUSQHQ_M31Ay5I0";
 let sb,LS=[];
